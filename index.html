@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>拉古 · 交流名片</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(145deg, #f5f7fa 0%, #e9edf2 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 48px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.05);
+            max-width: 460px;
+            width: 100%;
+            padding: 28px 24px 40px;
+            text-align: center;
+            position: relative;
+        }
+        .lang-switcher {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #5b6e8c;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 30px;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background: #1e2a3e;
+            color: white;
+        }
+        .lang-btn:hover:not(.active) {
+            background: #e2e8f0;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1e2a3e;
+            margin: 8px 0 24px 0;
+            letter-spacing: -0.5px;
+        }
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 8px;
+        }
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: white;
+            border-radius: 60px;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.25s;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+        .social-btn i {
+            font-size: 1.6rem;
+            width: 28px;
+            text-align: center;
+        }
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -10px rgba(0,0,0,0.2);
+            border-color: transparent;
+        }
+        .btn-qq:hover {
+            background: #B81F22;
+            color: white;
+        }
+        .btn-x:hover {
+            background: #000000;
+            color: white;
+        }
+        .btn-bsky:hover {
+            background: #1BBBFA;
+            color: white;
+        }
+        .footer-note {
+            margin-top: 32px;
+            font-size: 0.7rem;
+            color: #8ba0bc;
+            border-top: 1px solid #eef2f6;
+            padding-top: 20px;
+        }
+        @media (max-width: 480px) {
+            .card {
+                padding: 20px 20px 32px;
+            }
+            h1 {
+                font-size: 1.8rem;
+                margin: 4px 0 20px 0;
+            }
+            .social-btn {
+                padding: 12px 16px;
+                font-size: 1rem;
+            }
+            .lang-btn {
+                font-size: 0.8rem;
+                padding: 4px 6px;
+            }
+        }
+    </style>
+    <!-- 升级到支持 Bluesky 的版本 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+<div class="card">
+    <div class="lang-switcher">
+        <button class="lang-btn" data-lang="zh">中文</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+    </div>
+    <h1 id="mainTitle">拉古</h1>
+    <div class="links">
+        <a href="mqqapi://card/show_pslcard?src_type=internal&version=1&uin=546415047" class="social-btn btn-qq" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-qq"></i><span class="btn-text">QQ</span>
+        </a>
+        <a href="https://x.com/Fractured_Sky" class="social-btn btn-x" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-twitter"></i><span class="btn-text">X</span>
+        </a>
+        <!-- 这里加上了官方 Bluesky logo -->
+        <a href="https://bsky.app/profile/fractured-sky.bsky.social" class="social-btn btn-bsky" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-bluesky"></i><span class="btn-text">Bluesky</span>
+        </a>
+    </div>
+    <div class="footer-note" id="footerNote">
+        点击图标跳转
+    </div>
+</div>
+<script>
+    const translations = {
+        zh: {
+            title: "拉古",
+            qq: "QQ",
+            x: "徒弟的X",
+            bsky: "徒弟的Bluesky",
+            footer: "点击图标跳转",
+            htmlTitle: "拉古 · 交流名片"
+        },
+        en: {
+            title: "Ragoo",
+            qq: "QQ",
+            x: "Apprentice X",
+            bsky: "Apprentice Bluesky",
+            footer: "Click icons to jump",
+            htmlTitle: "Ragoo · Contact information"
+        },
+        ja: {
+            title: "ラグ",
+            qq: "QQ",
+            x: "弟子のX",
+            bsky: "弟子のBluesky",
+            footer: "アイコンをクリックしてジャンプ",
+            htmlTitle: "ラグ · 連絡先"
+        }
+    };
+    const mainTitle = document.getElementById('mainTitle');
+    const btnTexts = document.querySelectorAll('.btn-text');
+    const footerNote = document.getElementById('footerNote');
+    const langBtns = document.querySelectorAll('.lang-btn');
+    function setLanguage(lang) {
+        if (!translations[lang]) return;
+        const t = translations[lang];
+        document.title = t.htmlTitle;
+        mainTitle.textContent = t.title;
+        btnTexts[0].textContent = t.qq;
+        btnTexts[1].textContent = t.x;
+        btnTexts[2].textContent = t.bsky;
+        footerNote.textContent = t.footer;
+        langBtns.forEach(btn => {
+            if (btn.getAttribute('data-lang') === lang) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+        localStorage.setItem('preferred_lang', lang);
+    }
+    langBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const lang = btn.getAttribute('data-lang');
+            setLanguage(lang);
+        });
+    });
+    const storedLang = localStorage.getItem('preferred_lang');
+    let browserLang = navigator.language || navigator.userLanguage;
+    let defaultLang = 'zh';
+    if (browserLang.startsWith('en')) defaultLang = 'en';
+    else if (browserLang.startsWith('ja')) defaultLang = 'ja';
+    const initLang = storedLang && translations[storedLang] ? storedLang : defaultLang;
+    setLanguage(initLang);
+</script>
+</body>
+</html>
